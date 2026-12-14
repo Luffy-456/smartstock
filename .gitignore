@@ -43,6 +43,7 @@ dist/
 # IDE and OS files
 .vscode/
 .idea/
+.agents/skills/design-taste-frontend/
 *.swp
 *.swo
 .DS_Store

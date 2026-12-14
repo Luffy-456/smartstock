@@ -1,3 +1,19 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest-950: #17251d;
+  --color-forest-900: #20352a;
+  --color-forest-800: #2b4535;
+  --color-forest-700: #3d5a43;
+  --color-moss-500: #82915a;
+  --color-moss-400: #a3ad76;
+  --color-linen-50: #fbfaf5;
+  --color-linen-100: #f3f1e8;
+  --color-linen-200: #e8e5d8;
+  --font-display: "Georgia", "Times New Roman", serif;
+  --font-sans: "Aptos", "Segoe UI", sans-serif;
+}
+
 /* ==========================================================================
    StockSmart — Modern Emerald Light Theme Design System
    ========================================================================== */

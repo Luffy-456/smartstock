@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import tailwindcss from '@tailwindcss/vite';
 import fs from 'fs';
 import path from 'path';
 
@@ -18,7 +19,7 @@ const copyIndexTo404Plugin = () => ({
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [react(), copyIndexTo404Plugin()],
+  plugins: [react(), tailwindcss(), copyIndexTo404Plugin()],
   base: './', // Relative base for GitHub Pages compatibility
   server: {
     port: 5173,

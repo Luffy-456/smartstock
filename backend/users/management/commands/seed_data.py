@@ -262,11 +262,11 @@ class Command(BaseCommand):
 
         # 10. Purchase Orders
         po_data = [
-            ("PO-2024-001", sup_map["boAt Lifestyle Electronics"], loc_map["WH-BHIW-01"], PurchaseOrder.RECEIVED, [("SKU-ELEC-BOAT-A450", 200, Decimal('1199.00'))]),
-            ("PO-2024-002", sup_map["Tata Consumer Products Ltd"], loc_map["WH-BHIW-01"], PurchaseOrder.RECEIVED, [("SKU-GROC-TATA-TEA", 400, Decimal('420.00'))]),
-            ("PO-2024-003", sup_map["Havells India Supply Corp"], loc_map["WH-GUR-01"], PurchaseOrder.RECEIVED, [("SKU-ELEC-HAV-IR10", 150, Decimal('850.00'))]),
-            ("PO-2024-004", sup_map["boAt Lifestyle Electronics"], loc_map["WH-GUR-01"], PurchaseOrder.ORDERED, [("SKU-ELEC-BOAT-A450", 200, Decimal('1199.00'))]),
-            ("PO-2024-005", sup_map["Raymond Textile Mills Ltd"], loc_map["WH-BHIW-01"], PurchaseOrder.DRAFT, [("SKU-FASH-RAY-SH01", 100, Decimal('1250.00'))]),
+            ("PO-2024-001", sup_map["Demo Supplier 01"], loc_map["WH-BHIW-01"], PurchaseOrder.RECEIVED, [("SKU-ELEC-BOAT-A450", 200, Decimal('1199.00'))]),
+            ("PO-2024-002", sup_map["Demo Supplier 02"], loc_map["WH-BHIW-01"], PurchaseOrder.RECEIVED, [("SKU-GROC-TATA-TEA", 400, Decimal('420.00'))]),
+            ("PO-2024-003", sup_map["Demo Supplier 03"], loc_map["WH-GUR-01"], PurchaseOrder.RECEIVED, [("SKU-ELEC-HAV-IR10", 150, Decimal('850.00'))]),
+            ("PO-2024-004", sup_map["Demo Supplier 01"], loc_map["WH-GUR-01"], PurchaseOrder.ORDERED, [("SKU-ELEC-BOAT-A450", 200, Decimal('1199.00'))]),
+            ("PO-2024-005", sup_map["Demo Supplier 04"], loc_map["WH-BHIW-01"], PurchaseOrder.DRAFT, [("SKU-FASH-RAY-SH01", 100, Decimal('1250.00'))]),
         ]
         for ponum, sup, dest, status, items in po_data:
             po, created = PurchaseOrder.objects.get_or_create(

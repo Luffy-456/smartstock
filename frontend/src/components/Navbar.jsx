@@ -11,10 +11,8 @@ import {
   BarChart3,
   Users,
   LogOut,
-  User as UserIcon,
   Menu,
   X,
-  Sparkles
 } from 'lucide-react';
 
 export const Navbar = () => {
@@ -28,100 +26,78 @@ export const Navbar = () => {
   };
 
   const navItems = [
-    { to: '/', label: 'Dashboard', icon: LayoutDashboard, end: true },
+    { to: '/', label: 'Overview', icon: LayoutDashboard, end: true },
     { to: '/products', label: 'Catalog', icon: Package },
     { to: '/inventory', label: 'Inventory', icon: Warehouse },
     { to: '/orders', label: 'Orders', icon: ShoppingCart },
-    { to: '/suppliers', label: 'Suppliers & POs', icon: Truck },
+    { to: '/suppliers', label: 'Suppliers', icon: Truck },
     { to: '/analytics', label: 'Analytics', icon: BarChart3 },
-    ...(isAdmin ? [{ to: '/users', label: 'Users', icon: Users }] : []),
+    ...(isAdmin ? [{ to: '/users', label: 'Team', icon: Users }] : []),
   ];
 
   return (
-    <nav className="navbar navbar-expand-xl modern-navbar sticky-top">
-      <div className="container-fluid px-3 px-xl-4">
-        {/* Brand & Live status */}
-        <div className="d-flex align-items-center gap-3">
-          <Link className="d-flex align-items-center gap-2 text-decoration-none" to="/">
-            <div className="brand-badge">
-              <Boxes size={20} strokeWidth={2.5} />
-            </div>
-            <div className="d-flex flex-column">
-              <span className="brand-title">
-                Stock<span className="brand-accent">Smart</span>
-              </span>
-            </div>
-          </Link>
+    <nav className="modern-navbar sticky top-0 z-30">
+      <div className="navbar-inner mx-auto flex w-full max-w-[1600px] items-center justify-between gap-5 px-4 sm:px-6 xl:px-8">
+        <Link className="brand-lockup flex shrink-0 items-center gap-3" to="/">
+          <span className="brand-badge">
+            <Boxes size={20} strokeWidth={2} />
+          </span>
+          <span className="flex flex-col leading-none">
+            <span className="brand-title">Stock<span className="brand-accent">Smart</span></span>
+            <span className="brand-caption">INVENTORY INTELLIGENCE</span>
+          </span>
+        </Link>
 
-          <div className="d-none d-md-flex align-items-center live-indicator">
-            <span className="live-dot"></span>
-            <span>Live Sync</span>
-          </div>
-        </div>
-
-        {/* Mobile toggle button */}
         <button
-          className="navbar-toggler border-0 p-1 text-slate-700 shadow-none d-xl-none"
+          className="mobile-menu-toggle xl:hidden"
           type="button"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          aria-label="Toggle navigation"
+          aria-label={mobileMenuOpen ? 'Close navigation' : 'Open navigation'}
+          aria-expanded={mobileMenuOpen}
+          aria-controls="stocksmart-navigation"
         >
-          {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
 
-        {/* Navigation Items */}
-        <div className={`collapse navbar-collapse ${mobileMenuOpen ? 'show mt-3 mt-xl-0' : ''}`} id="navbarMain">
-          <ul className="navbar-nav mx-auto mb-2 mb-xl-0 gap-1">
+        <div
+          className={`navbar-content ${mobileMenuOpen ? 'is-open' : ''}`}
+          id="stocksmart-navigation"
+        >
+          <div className="nav-links">
             {navItems.map((item) => {
               const Icon = item.icon;
               return (
-                <li className="nav-item" key={item.to}>
-                  <NavLink
-                    className="nav-link modern-nav-link"
-                    to={item.to}
-                    end={item.end}
-                    onClick={() => setMobileMenuOpen(false)}
-                  >
-                    <Icon size={16} strokeWidth={2} />
-                    <span>{item.label}</span>
-                  </NavLink>
-                </li>
+                <NavLink
+                  className={({ isActive }) => `modern-nav-link${isActive ? ' active' : ''}`}
+                  to={item.to}
+                  end={item.end}
+                  key={item.to}
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  <Icon size={16} strokeWidth={1.8} />
+                  <span>{item.label}</span>
+                </NavLink>
               );
             })}
-          </ul>
+          </div>
 
-          {/* User profile & Action */}
-          <div className="d-flex align-items-center justify-content-between justify-content-xl-end gap-3 pt-2 pt-xl-0 border-top border-xl-0 border-light">
-            <div className="d-flex align-items-center gap-2">
-              <div className="user-avatar-circle">
+          <div className="profile-tools">
+            <span className="live-indicator">
+              <span className="live-dot" />
+              WORKSPACE READY
+            </span>
+            <div className="profile-chip">
+              <span className="user-avatar-circle">
                 {(user?.first_name?.[0] || user?.username?.[0] || 'U').toUpperCase()}
-              </div>
-              <div className="d-flex flex-column text-start">
-                <span className="fw-bold text-dark small" style={{ lineHeight: 1.2 }}>
-                  {user?.first_name || user?.username || 'User'}
-                </span>
-                <span
-                  className="badge bg-emerald-100 text-emerald-800 border"
-                  style={{
-                    fontSize: '0.65rem',
-                    padding: '0.15rem 0.45rem',
-                    backgroundColor: '#d1fae5',
-                    color: '#065f46',
-                    borderColor: '#a7f3d0'
-                  }}
-                >
-                  {role}
-                </span>
-              </div>
+              </span>
+              <span className="profile-copy">
+                <strong>{user?.first_name || user?.username || 'User'}</strong>
+                <small>{role}</small>
+              </span>
             </div>
-
-            <button
-              onClick={handleLogout}
-              className="btn btn-outline-secondary btn-sm d-flex align-items-center gap-1.5"
-              title="Sign Out"
-            >
-              <LogOut size={14} />
-              <span className="d-none d-sm-inline">Sign Out</span>
+            <button className="signout-button" onClick={handleLogout} type="button" title="Sign out">
+              <LogOut size={15} />
+              <span>Sign out</span>
             </button>
           </div>
         </div>

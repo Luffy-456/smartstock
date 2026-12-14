@@ -1,7 +1,23 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { Boxes, Lock, User, AlertCircle, Sparkles, CheckCircle2, ArrowRight } from 'lucide-react';
+import {
+  AlertCircle,
+  ArrowRight,
+  Boxes,
+  Leaf,
+  Lock,
+  Package,
+  Sparkles,
+  TrendingUp,
+  User,
+} from 'lucide-react';
+
+const demoAccounts = [
+  { label: 'Admin', username: 'demo_admin' },
+  { label: 'Warehouse', username: 'demo_wh_manager' },
+  { label: 'Store team', username: 'demo_store_associate' },
+];
 
 export const Login = () => {
   const [username, setUsername] = useState('');
@@ -10,9 +26,8 @@ export const Login = () => {
   const { login, loading } = useAuth();
   const navigate = useNavigate();
 
-  const handleFillDemo = (u, p) => {
-    setUsername(u);
-    setPassword(p);
+  const handleFillDemo = (account) => {
+    setUsername(account);
     setError('');
   };
 
@@ -28,172 +43,136 @@ export const Login = () => {
   };
 
   return (
-    <div
-      className="min-vh-100 d-flex flex-column justify-content-center align-items-center p-3 position-relative overflow-hidden"
-      style={{
-        backgroundColor: '#f8fafc',
-        backgroundImage: `
-          radial-gradient(circle at 15% 20%, rgba(16, 185, 129, 0.12) 0%, transparent 45%),
-          radial-gradient(circle at 85% 80%, rgba(20, 184, 166, 0.10) 0%, transparent 45%),
-          radial-gradient(circle at 50% 50%, rgba(5, 150, 105, 0.05) 0%, transparent 60%)
-        `,
-      }}
-    >
-      {/* Decorative Floating Ambient Elements */}
-      <div
-        className="position-absolute rounded-circle"
-        style={{
-          width: '320px',
-          height: '320px',
-          top: '-80px',
-          right: '-80px',
-          background: 'radial-gradient(circle, rgba(16, 185, 129, 0.15) 0%, rgba(255, 255, 255, 0) 70%)',
-          filter: 'blur(40px)',
-          pointerEvents: 'none',
-        }}
-      />
-      <div
-        className="position-absolute rounded-circle"
-        style={{
-          width: '360px',
-          height: '360px',
-          bottom: '-100px',
-          left: '-100px',
-          background: 'radial-gradient(circle, rgba(20, 184, 166, 0.12) 0%, rgba(255, 255, 255, 0) 70%)',
-          filter: 'blur(50px)',
-          pointerEvents: 'none',
-        }}
-      />
-
-      <div className="card shadow-lg border-0 w-100" style={{ maxWidth: '440px', borderRadius: '1.25rem' }}>
-        <div className="card-body p-4 p-sm-5 position-relative">
-          {/* Header Brand */}
-          <div className="text-center mb-4">
-            <div
-              className="d-inline-flex p-3 rounded-3 mb-3 shadow-sm"
-              style={{
-                background: 'linear-gradient(135deg, #059669 0%, #10b981 100%)',
-                color: 'white',
-                boxShadow: '0 8px 20px -4px rgba(16, 185, 129, 0.45)',
-              }}
-            >
-              <Boxes size={34} strokeWidth={2.4} />
+    <main className="login-shell grid min-h-screen place-items-center px-4 py-6 sm:px-8">
+      <div className="login-layout grid w-full max-w-6xl overflow-hidden">
+        <section className="login-story relative flex flex-col justify-between p-7 sm:p-10 lg:p-12">
+          <div className="login-grain" aria-hidden="true" />
+          <div className="relative z-10 flex items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <span className="login-brand-mark"><Boxes size={21} /></span>
+              <span className="login-brand-name">Stock<span>Smart</span></span>
             </div>
-            <h2 className="fw-bold mb-1" style={{ color: '#0f172a', letterSpacing: '-0.03em' }}>
-              Stock<span style={{ color: '#059669' }}>Smart</span>
-            </h2>
-            <p className="text-muted small mb-0">
-              Retail Inventory & Fulfillment Optimization
+            <span className="login-live-tag"><span className="live-dot" /> LIVE SYSTEM</span>
+          </div>
+
+          <div className="relative z-10 my-14 max-w-xl lg:my-0">
+            <p className="login-overline"><Leaf size={14} /> STOCK, IN BETTER BALANCE</p>
+            <h1 className="login-headline">
+              See every shelf.
+              <br />
+              <span>Move with confidence.</span>
+            </h1>
+            <p className="login-intro">
+              One calm workspace for your catalog, stock movement, orders, and the people behind it all.
             </p>
           </div>
 
-          {/* Error Message */}
-          {error && (
-            <div className="alert alert-modern alert-modern-danger py-2 mb-3" role="alert">
-              <AlertCircle size={18} className="flex-shrink-0" />
-              <div className="small">{error}</div>
-            </div>
-          )}
-
-          {/* Form */}
-          <form onSubmit={handleSubmit}>
-            <div className="mb-3">
-              <label className="form-label small fw-semibold text-slate-700">Username</label>
-              <div className="input-group">
-                <span className="input-group-text bg-white border-end-0 text-muted">
-                  <User size={16} />
-                </span>
-                <input
-                  type="text"
-                  className="form-control border-start-0 ps-1"
-                  placeholder="e.g. admin or warehouse_mgr"
-                  value={username}
-                  onChange={(e) => setUsername(e.target.value)}
-                  required
-                />
+          <div className="relative z-10 login-story-bottom">
+            <div className="login-insight-card">
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <span className="login-card-label">NETWORK SNAPSHOT</span>
+                  <p className="mb-0 mt-2 text-sm text-white/75">A clearer view from warehouse to storefront.</p>
+                </div>
+                <span className="login-insight-icon"><TrendingUp size={18} /></span>
+              </div>
+              <div className="login-insight-stats">
+                <div><strong>01</strong><span>shared catalog</span></div>
+                <div><strong>24/7</strong><span>stock visibility</span></div>
+                <div><strong>Less</strong><span>manual chasing</span></div>
               </div>
             </div>
+            <p className="login-footnote">Designed for the people keeping things moving.</p>
+          </div>
+        </section>
 
-            <div className="mb-4">
-              <label className="form-label small fw-semibold text-slate-700">Password</label>
-              <div className="input-group">
-                <span className="input-group-text bg-white border-end-0 text-muted">
-                  <Lock size={16} />
-                </span>
-                <input
-                  type="password"
-                  className="form-control border-start-0 ps-1"
-                  placeholder="Enter your password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  required
-                />
+        <section className="login-form-panel flex items-center justify-center px-6 py-10 sm:px-10 lg:px-14">
+          <div className="w-full max-w-md">
+            <div className="login-form-heading">
+              <span className="login-form-icon"><Package size={18} /></span>
+              <span className="login-overline">YOUR WORKSPACE</span>
+            </div>
+            <h2 className="login-form-title">Welcome back.</h2>
+            <p className="login-form-copy">Sign in to pick up where your team left off.</p>
+
+            {error && (
+              <div className="alert alert-modern alert-modern-danger mb-4" role="alert">
+                <AlertCircle size={18} className="shrink-0" />
+                <span>{error}</span>
               </div>
+            )}
+
+            <form className="login-form" onSubmit={handleSubmit}>
+              <div className="mb-5">
+                <label className="form-label" htmlFor="username">Username</label>
+                <div className="login-input-wrap">
+                  <User size={17} aria-hidden="true" />
+                  <input
+                    id="username"
+                    autoComplete="username"
+                    className="form-control"
+                    type="text"
+                    placeholder="Your workspace username"
+                    value={username}
+                    onChange={(e) => setUsername(e.target.value)}
+                    required
+                  />
+                </div>
+              </div>
+
+              <div className="mb-4">
+                <div className="mb-2 flex items-center justify-between gap-3">
+                  <label className="form-label mb-0" htmlFor="password">Password</label>
+                  <span className="login-secure-note"><Lock size={12} /> Secure access</span>
+                </div>
+                <div className="login-input-wrap">
+                  <Lock size={17} aria-hidden="true" />
+                  <input
+                    id="password"
+                    autoComplete="current-password"
+                    className="form-control"
+                    type="password"
+                    placeholder="Enter your password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    required
+                  />
+                </div>
+              </div>
+
+              <button className="login-submit group flex w-full items-center justify-center gap-3" type="submit" disabled={loading}>
+                <span>{loading ? 'Connecting to workspace…' : 'Enter workspace'}</span>
+                <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
+              </button>
+            </form>
+
+            <div className="login-demo">
+              <div className="mb-3 flex items-center gap-2">
+                <Sparkles size={14} />
+                <span>Local demo access</span>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {demoAccounts.map((account) => (
+                  <button
+                    className="login-demo-button"
+                    key={account.username}
+                    onClick={() => handleFillDemo(account.username)}
+                    type="button"
+                  >
+                    {account.label}
+                  </button>
+                ))}
+              </div>
+              <p className="login-demo-hint">Choose a role, then enter your configured demo password.</p>
             </div>
 
-            <button
-              type="submit"
-              className="btn btn-primary w-100 py-2.5 fw-bold shadow-sm d-flex align-items-center justify-content-center gap-2"
-              disabled={loading}
-              style={{ fontSize: '0.95rem' }}
-            >
-              {loading ? (
-                <>
-                  <span className="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
-                  <span>Authenticating...</span>
-                </>
-              ) : (
-                <>
-                  <span>Sign In to Workspace</span>
-                  <ArrowRight size={16} />
-                </>
-              )}
-            </button>
-          </form>
-
-          {/* Quick Demo Selector */}
-          <div className="mt-4 pt-3 border-top text-center">
-            <span className="text-muted small fw-medium d-block mb-2">
-              <Sparkles size={13} className="text-emerald-600 me-1" />
-              Quick fill credentials:
-            </span>
-            <div className="d-flex flex-wrap justify-content-center gap-1.5">
-              <button
-                type="button"
-                onClick={() => handleFillDemo('admin', 'StockSmart@2026')}
-                className="btn btn-sm btn-outline-secondary py-1 px-2.5"
-                style={{ fontSize: '0.75rem' }}
-              >
-                Admin
-              </button>
-              <button
-                type="button"
-                onClick={() => handleFillDemo('warehouse_mgr', 'StockSmart@2026')}
-                className="btn btn-sm btn-outline-secondary py-1 px-2.5"
-                style={{ fontSize: '0.75rem' }}
-              >
-                Warehouse Mgr
-              </button>
-              <button
-                type="button"
-                onClick={() => handleFillDemo('store_associate', 'StockSmart@2026')}
-                className="btn btn-sm btn-outline-secondary py-1 px-2.5"
-                style={{ fontSize: '0.75rem' }}
-              >
-                Store Associate
-              </button>
+            <div className="login-form-footer flex items-center justify-between gap-3">
+              <span>StockSmart · Retail operations</span>
+              <span className="flex items-center gap-1"><Leaf size={13} /> Built for steady growth</span>
             </div>
           </div>
-        </div>
+        </section>
       </div>
-
-      {/* Footer Info */}
-      <div className="mt-4 text-center text-muted small">
-        <span className="d-inline-flex align-items-center gap-1.5">
-          <span className="live-dot" style={{ width: '6px', height: '6px' }}></span>
-          Enterprise RBAC • Supabase Cloud PostgreSQL
-        </span>
-      </div>
-    </div>
+    </main>
   );
 };

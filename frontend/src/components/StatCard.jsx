@@ -3,39 +3,39 @@ import React from 'react';
 export const StatCard = ({ title, value, subtitle, icon: Icon, color = 'emerald', trend = null }) => {
   const colorMap = {
     emerald: {
-      bg: 'linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%)',
-      text: '#059669',
-      border: 'rgba(16, 185, 129, 0.25)',
+      bg: 'linear-gradient(135deg, #eff0e4 0%, #dfe4cf 100%)',
+      text: '#526843',
+      border: 'rgba(82, 104, 67, 0.2)',
     },
     primary: {
-      bg: 'linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%)',
-      text: '#059669',
-      border: 'rgba(16, 185, 129, 0.25)',
+      bg: 'linear-gradient(135deg, #eff0e4 0%, #dfe4cf 100%)',
+      text: '#526843',
+      border: 'rgba(82, 104, 67, 0.2)',
     },
     success: {
-      bg: 'linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%)',
-      text: '#16a34a',
-      border: 'rgba(34, 197, 94, 0.25)',
+      bg: 'linear-gradient(135deg, #edf2eb 0%, #dce8df 100%)',
+      text: '#4b7056',
+      border: 'rgba(75, 112, 86, 0.2)',
     },
     teal: {
-      bg: 'linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%)',
-      text: '#0d9488',
-      border: 'rgba(20, 184, 166, 0.25)',
+      bg: 'linear-gradient(135deg, #edf2ef 0%, #dce8e1 100%)',
+      text: '#4b6c5a',
+      border: 'rgba(75, 108, 90, 0.2)',
     },
     warning: {
-      bg: 'linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%)',
-      text: '#d97706',
-      border: 'rgba(245, 158, 11, 0.25)',
+      bg: 'linear-gradient(135deg, #f4f0e2 0%, #e9dfc2 100%)',
+      text: '#8b7140',
+      border: 'rgba(139, 113, 64, 0.2)',
     },
     danger: {
-      bg: 'linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%)',
-      text: '#e11d48',
-      border: 'rgba(244, 63, 94, 0.25)',
+      bg: 'linear-gradient(135deg, #f4ebe6 0%, #ead8cf 100%)',
+      text: '#98604a',
+      border: 'rgba(152, 96, 74, 0.2)',
     },
     purple: {
-      bg: 'linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%)',
-      text: '#7c3aed',
-      border: 'rgba(139, 92, 246, 0.25)',
+      bg: 'linear-gradient(135deg, #efedf0 0%, #e0dce2 100%)',
+      text: '#665d6b',
+      border: 'rgba(102, 93, 107, 0.2)',
     },
   };
 

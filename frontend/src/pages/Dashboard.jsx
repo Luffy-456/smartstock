@@ -12,7 +12,6 @@ import {
   RefreshCw,
   Warehouse,
   ExternalLink,
-  Sparkles,
   ArrowUpRight,
   ShieldCheck,
   CheckCircle2,
@@ -97,9 +96,9 @@ export const Dashboard = () => {
       {
         label: 'Monthly Revenue (₹)',
         data: salesTrend.map((d) => d.total_revenue),
-        backgroundColor: 'rgba(16, 185, 129, 0.85)',
-        hoverBackgroundColor: '#059669',
-        borderColor: '#059669',
+        backgroundColor: 'rgba(130, 145, 90, 0.85)',
+        hoverBackgroundColor: '#526843',
+        borderColor: '#65784d',
         borderWidth: 1.5,
         borderRadius: 8,
       },
@@ -113,11 +112,11 @@ export const Dashboard = () => {
       {
         data: categoryBreakdown.slice(0, 5).map((c) => c.valuation),
         backgroundColor: [
-          '#059669', // Emerald
-          '#10b981', // Mint Emerald
-          '#14b8a6', // Teal
-          '#0284c7', // Sky
-          '#f59e0b', // Amber
+          '#536b48',
+          '#82915a',
+          '#b0af7b',
+          '#8c7555',
+          '#bd9570',
         ],
         hoverOffset: 4,
         borderWidth: 2,
@@ -127,50 +126,46 @@ export const Dashboard = () => {
   };
 
   return (
-    <div className="container-fluid px-3 px-xl-4 fade-in">
-      {/* Top Welcome & Quick Action Banner */}
-      <div
-        className="card mb-4 border-0 shadow-sm"
-        style={{
-          background: 'linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 50%, #ffffff 100%)',
-          borderLeft: '4px solid #10b981',
-        }}
-      >
-        <div className="card-body p-3 p-md-4">
-          <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
-            <div>
-              <div className="d-flex align-items-center gap-2 mb-1">
-                <span className="badge rounded-pill" style={{ backgroundColor: '#d1fae5', color: '#065f46' }}>
-                  <Sparkles size={12} className="me-1" />
-                  Live Intelligence
-                </span>
-                <span className="text-muted small">Updated in real-time</span>
-              </div>
-              <h2 className="fw-bold mb-1" style={{ color: '#0f172a' }}>
-                Retail Inventory & Fulfillment
-              </h2>
-              <p className="text-muted small mb-0">
-                Multi-location stock distribution, reorder prediction, and automated order tracking.
-              </p>
-            </div>
-
-            <div className="d-flex align-items-center gap-2">
-              <button
-                onClick={fetchDashboardData}
-                className="btn btn-outline-secondary btn-sm d-flex align-items-center gap-1.5 shadow-xs"
-                disabled={loading}
-              >
-                <RefreshCw size={14} className={loading ? 'spin text-emerald-600' : 'text-emerald-600'} />
-                <span>{loading ? 'Refreshing...' : 'Sync Data'}</span>
-              </button>
-              <Link to="/products" className="btn btn-primary btn-sm d-flex align-items-center gap-1">
-                <Package size={14} />
-                <span>View SKUs</span>
-              </Link>
-            </div>
+    <div className="container-fluid px-3 px-xl-4 fade-in dashboard-page">
+      <section className="dashboard-hero">
+        <div className="dashboard-hero-copy">
+          <div className="dashboard-hero-kicker">
+            <span className="live-dot" />
+            STOCKROOM OVERVIEW
+            <span className="hero-kicker-divider">/</span>
+            MULTI-LOCATION
+          </div>
+          <h1>Stock, in a better place.</h1>
+          <p>One steady view of what is moving, what needs attention, and what is ready to go.</p>
+          <div className="dashboard-hero-actions">
+            <button
+              onClick={fetchDashboardData}
+              className="dashboard-action dashboard-action-light"
+              disabled={loading}
+            >
+              <RefreshCw size={15} className={loading ? 'spin' : ''} />
+              {loading ? 'Syncing…' : 'Sync overview'}
+            </button>
+            <Link to="/products" className="dashboard-action dashboard-action-outline">
+              <Package size={15} />
+              Browse catalog
+            </Link>
           </div>
         </div>
-      </div>
+        <div className="dashboard-hero-metric">
+          <div className="hero-metric-top">
+            <span>NETWORK INVENTORY VALUE</span>
+            <span className="hero-metric-icon"><Warehouse size={16} /></span>
+          </div>
+          <strong>{formatINR(kpis?.total_inventory_valuation)}</strong>
+          <div className="hero-metric-bottom">
+            <span>{kpis?.total_skus || 0} tracked SKUs</span>
+            <span className="hero-metric-state">Across locations</span>
+          </div>
+          <div className="hero-growth-line" aria-hidden="true"><span /></div>
+        </div>
+        <div className="dashboard-hero-orbit" aria-hidden="true" />
+      </section>
 
       {/* KPI Cards Row */}
       <div className="row g-3 mb-4">
@@ -243,7 +238,7 @@ export const Dashboard = () => {
                     plugins: {
                       legend: { display: false },
                       tooltip: {
-                        backgroundColor: '#0f172a',
+                        backgroundColor: '#20352a',
                         titleFont: { size: 12 },
                         bodyFont: { size: 12 },
                         padding: 10,
@@ -260,7 +255,7 @@ export const Dashboard = () => {
                       },
                       y: {
                         beginAtZero: true,
-                        grid: { color: 'rgba(226, 232, 240, 0.6)' },
+                        grid: { color: 'rgba(113, 121, 97, 0.13)' },
                         ticks: {
                           color: '#64748b',
                           font: { size: 11 },
